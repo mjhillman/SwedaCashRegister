@@ -12,6 +12,20 @@ builder.Services.AddSingleton<IReceiptTemplateProvider, ReceiptTemplateProvider>
 
 var app = builder.Build();
 
+app.Use(async (context, next) =>
+{
+    var requestedUrl = context.Request.Host.Value;
+    if (requestedUrl.Equals("www.hiluses.us", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.Redirect("https://hiluses.us" + context.Request.Path, true);
+    }
+    else
+    {
+        await next();
+    }
+});
+
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
